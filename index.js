@@ -79,3 +79,30 @@ app.post('/estudiantes', (req, res) => {
     });
 });
 // ruta para actualizar un estudiante (correo
+// ruta para actualizar un estudiante (correo)
+app.put('/estudiantes/:id', (req, res) => {
+    // 1. Obtenemos el id de la URL y lo convertimos a número
+    const idBuscar = parseInt(req.params.id);
+    
+    // 2. Obtenemos el nuevo correo del cuerpo de la petición
+    const { correo } = req.body;
+
+    // 3. Buscamos el estudiante en el arreglo
+    const estudiante = estudiantes.find(e => e.id === idBuscar);
+
+    // Si no se encuentra el estudiante, respondemos con un error 404
+    if (!estudiante) {
+        return res.status(404).json({
+            message: `No se encontró ningún estudiante con el ID ${idBuscar}`
+        });
+    }
+
+    // 4. Si existe, actualizamos solo el campo correo
+    estudiante.correo = correo;
+
+    // 5. Enviamos la respuesta de éxito
+    res.status(200).json({
+        message: 'Correo del estudiante actualizado correctamente',
+        estudiante: estudiante
+    });
+});
